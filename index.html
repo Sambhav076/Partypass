@@ -4,56 +4,73 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Party Pass</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Lobster&family=Tilt+Neon&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#24102f;color:#fdf6ff;font:16px 'Bricolage Grotesque',system-ui,sans-serif}
-main{max-width:460px;margin:auto;padding:16px}
-h1{font-size:2.2rem;margin:8px 0 16px}
-input,button{font:inherit;width:100%;padding:13px;margin:5px 0;border-radius:8px;border:2px solid #6b4a7c}
-input{background:#fff;color:#24102f}
-button{background:#ffb627;color:#24102f;border-color:#ffb627;font-weight:700;cursor:pointer}
+body{margin:0;min-height:100vh;color:#fff;font:16px system-ui,sans-serif;background:#070b2e radial-gradient(#3d55b8 1px,transparent 2px) 0 0/27px 31px}
+main{max-width:460px;margin:auto;padding:20px 16px 110px}
+header{text-align:center;border:3px double #7b86c9;border-radius:22px;padding:18px 8px;margin-bottom:18px}
+header p{margin:0;font:22px Lobster,cursive}
+h1{margin:8px 0;font:34px/1.15 'Young Serif',serif;color:#ffc400;text-shadow:3px 3px #8a2b12}
+header div{font:22px 'Tilt Neon',sans-serif;color:#ff8ff7;text-shadow:0 0 12px #ff3df2}
+input,button{font:inherit;width:100%;padding:14px;margin:6px 0;border-radius:14px}
+input{background:#121a4d;color:#fff;border:2px solid #4a58b0}
+input:focus{outline:none;border-color:#4fdcff;box-shadow:0 0 14px #4fdcff}
+button{border:0;color:#fff;font-weight:700;cursor:pointer;background:linear-gradient(90deg,#d61ccb,#6a3df0);box-shadow:0 0 16px #c32be0aa}
+button:active{transform:scale(.97)}
 button:disabled{opacity:.5}
-nav{display:flex;gap:6px}
-nav button{background:none;color:#fdf6ff;border-color:#6b4a7c}
-nav button.on{background:#fdf6ff;color:#24102f}
+.alt{background:linear-gradient(90deg,#0a86c9,#3d55e0);box-shadow:0 0 16px #2bb8e0aa}
+.danger{background:none;border:2px solid #ff5470;box-shadow:0 0 10px #ff547066}
+.two{display:flex;gap:12px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#0b1140;border-top:1px solid #7b86c9;z-index:5}
+nav button{background:none;box-shadow:none;margin:0}
+nav button.on{background:linear-gradient(90deg,#d61ccb,#6a3df0);box-shadow:0 0 16px #ff3df2}
 [hidden]{display:none!important}
-canvas#ticket{width:100%;border-radius:12px;margin-top:10px}
-#result{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:24px;color:#fff;z-index:9}
-#result h2{font-size:2.6rem;margin:8px}
-.row{display:flex;gap:8px;align-items:center;border-bottom:1px solid #6b4a7c;padding:6px 0}
-.row span{flex:1}
-.row button{width:auto;padding:8px}
+#reader{border-radius:16px;overflow:hidden}
+#filereader{position:absolute;left:-9999px;width:300px}
+canvas#ticket{width:100%;border-radius:14px;margin-top:12px}
+#result{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:24px;z-index:9}
+#result h2{font:40px 'Young Serif',serif;margin:8px}
+#result p{font-size:24px}
+.row{background:#121a4d;border:1px solid #4a58b0;border-radius:14px;padding:12px;margin:10px 0;display:flex;flex-wrap:wrap;column-gap:10px}
+.row span{width:100%;white-space:pre-line}
+.row button{flex:1;padding:9px}
+.row.used{border-color:#2ef2a0}
+.row.cancelled{opacity:.5}
 </style>
 </head>
 <body>
 <main>
-<h1>Party Pass</h1>
+<header>
+  <p>Organized by Seniors</p>
+  <h1>Farewell &amp; Fresher’s Party</h1>
+  <div>♫ 25 January 2027 ♫</div>
+</header>
 
 <section id="login">
-  <input id="pin" type="password" placeholder="Organiser or gate PIN">
-  <button id="go">Open</button>
+  <input id="pin" type="password" placeholder="🔒 Enter organiser or gate PIN">
+  <button id="go">Let’s party ✨</button>
 </section>
 
 <section id="app" hidden>
-  <nav><button data-t="issue">Issue</button><button data-t="scan">Scan</button><button data-t="guests">Guests</button></nav>
+  <nav><button data-t="issue">🎟️ Issue</button><button data-t="scan">📷 Scan</button><button data-t="guests">👥 Guests</button></nav>
 
   <div id="issue">
-    <input id="event" placeholder="Event, e.g. Freshers Party 2027">
     <input id="name" placeholder="Buyer’s name">
     <input id="phone" inputmode="tel" placeholder="Phone number">
     <button id="make">Create ticket (payment received)</button>
-    <canvas id="ticket" width="600" height="850" hidden></canvas>
-    <button id="share" hidden>Send or save ticket</button>
+    <canvas id="ticket" width="700" height="1100" hidden></canvas>
+    <button id="share" class="alt" hidden>Send or save ticket</button>
   </div>
 
   <div id="scan" hidden>
     <div id="reader"></div>
-    <button id="cam">Start camera</button>
+    <div class="two"><button id="cam">📷 Camera</button><button id="gallery" class="alt">🖼️ Gallery</button></div>
+    <input id="pick" type="file" accept="image/*" hidden>
   </div>
 
   <div id="guests" hidden>
-    <input id="find" placeholder="Search name or phone">
+    <input id="find" placeholder="🔍 Search name or phone">
     <p id="count"></p>
     <div id="list"></div>
   </div>
@@ -61,12 +78,13 @@ canvas#ticket{width:100%;border-radius:12px;margin-top:10px}
 </main>
 <div id="result" hidden><h2 id="rtitle"></h2><p id="rname"></p><button id="next">Scan next</button></div>
 <div id="qr" hidden></div>
+<div id="filereader"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
 <script>
 // Paste your Apps Script web app URL (ends in /exec) between the quotes
-const API = 'https://script.google.com/macros/s/AKfycbw2qdS8eiqcFKfoVXkfMtNfkQtMU_2AMTmOW0zMlqj2ACkr2KJS636DeBwsRrttzEKz/exec';
+const API = 'PASTE_YOUR_WEB_APP_URL';
 
 const $ = id => document.getElementById(id);
 let pin = '', guests = [], pendingId = null, scanner = null, busy = false, file;
@@ -104,32 +122,54 @@ document.querySelectorAll('nav button').forEach(b => b.onclick = () => tab(b.dat
 ['name', 'phone'].forEach(i => $(i).oninput = () => pendingId = null);
 
 $('make').onclick = async () => {
-  const name = $('name').value.trim(), phone = $('phone').value.trim(), event = $('event').value.trim();
-  if (!name || !phone || !event) return alert('Fill in event, name and phone.');
+  const name = $('name').value.trim(), phone = $('phone').value.trim();
+  if (!name || !phone) return alert('Fill in name and phone.');
   // Same ID on retry, so a bad network never creates two tickets
   pendingId = pendingId || crypto.randomUUID();
   $('make').disabled = true;
   const r = await api({ action: 'issue', id: pendingId, name, phone });
+  if (r.ok) await drawTicket(pendingId, name); else alert(r.msg);
   $('make').disabled = false;
-  if (!r.ok) return alert(r.msg);
-  drawTicket(pendingId, name, event);
 };
 
-function drawTicket(id, name, event) {
+async function drawTicket(id, name) {
+  try { await Promise.all(['40px "Young Serif"', '40px Lobster', '40px "Tilt Neon"'].map(f => document.fonts.load(f))); } catch (e) {}
   $('qr').innerHTML = '';
-  new QRCode($('qr'), { text: id, width: 440, height: 440, correctLevel: QRCode.CorrectLevel.M });
+  new QRCode($('qr'), { text: id, width: 360, height: 360, colorDark: '#070b2e', correctLevel: QRCode.CorrectLevel.M });
   const c = $('ticket'), g = c.getContext('2d');
-  g.fillStyle = '#ffb627'; g.fillRect(0, 0, 600, 850);
-  g.fillStyle = '#fff'; g.fillRect(55, 175, 490, 490);
-  g.drawImage($('qr').querySelector('canvas'), 80, 200);
-  g.fillStyle = '#24102f'; g.textAlign = 'center';
-  g.font = '800 44px sans-serif'; g.fillText(event, 300, 100, 540);
-  g.font = '700 38px sans-serif'; g.fillText(name, 300, 730, 540);
-  g.font = '24px sans-serif';
-  g.fillText('One entry only. Do not share this code.', 300, 785);
-  g.fillText('Ticket ' + id.slice(0, 8), 300, 822);
+  const text = (t, y, font, color, glow = 0, x = 350) => {
+    g.font = font; g.fillStyle = color; g.shadowColor = color; g.shadowBlur = glow;
+    g.textAlign = 'center'; g.fillText(t, x, y, 590); g.shadowBlur = 0;
+  };
+  g.fillStyle = '#070b2e'; g.fillRect(0, 0, 700, 1100);
+  for (let i = 0; i < 420; i++) {
+    g.fillStyle = `rgba(110,150,255,${.12 + (i % 5) * .07})`;
+    g.fillRect((i * 137.5) % 700, (i * 271.3) % 1100, 3, 3);
+  }
+  g.strokeStyle = '#7b86c9'; g.lineWidth = 3; g.strokeRect(24, 24, 652, 1052);
+  g.lineWidth = 1; g.strokeRect(34, 34, 632, 1032);
+  [['#2ef2d0', 85, 310], ['#ff3df2', 615, 900]].forEach(([col, x, y]) => {
+    g.strokeStyle = col; g.lineWidth = 3; g.shadowColor = col; g.shadowBlur = 14;
+    [42, 28, 8].forEach(r => { g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke(); });
+    g.shadowBlur = 0;
+  });
+  text('♫', 130, '60px serif', '#ff8fb1', 14, 90);
+  text('✦', 320, '64px serif', '#ffb627', 14, 615);
+  text('♪', 910, '70px serif', '#ff8fb1', 14, 85);
+  text('Organized by Seniors', 100, '40px Lobster', '#fff');
+  text('Farewell & Fresher’s', 180, '54px "Young Serif"', '#ffc400', 8);
+  text('Party', 242, '54px "Young Serif"', '#ffc400', 8);
+  text('25 January 2027', 305, '30px "Young Serif"', '#fff');
+  g.fillStyle = '#fff'; g.shadowColor = '#ff3df2'; g.shadowBlur = 35;
+  g.fillRect(145, 345, 410, 410); g.shadowBlur = 0;
+  g.drawImage($('qr').querySelector('canvas'), 170, 370);
+  text(name, 820, '44px "Young Serif"', '#ff6bf5', 16);
+  text('Venue - Hotel Midtown', 890, '30px "Young Serif"', '#fff');
+  text('Time - 11:30 AM to 5:00 PM', 935, '30px "Young Serif"', '#fff');
+  text('Let’s make this a memorable one!', 1000, '34px "Tilt Neon"', '#4fdcff', 14);
+  text('One entry only · Ticket ' + id.slice(0, 8), 1045, '20px sans-serif', '#aab2e8');
   c.hidden = false; $('share').hidden = false;
-  c.toBlob(b => file = new File([b], 'ticket-' + id.slice(0, 8) + '.png', { type: 'image/png' }));
+  file = await new Promise(res => c.toBlob(b => res(new File([b], 'ticket-' + id.slice(0, 8) + '.png', { type: 'image/png' }))));
 }
 
 $('share').onclick = async () => {
@@ -170,22 +210,32 @@ $('cam').onclick = async () => {
   } catch (e) { alert('Camera blocked. Allow camera access and open the site over https.'); }
 };
 
+$('pick').onclick = () => $('photo').click();
+$('photo').onchange = async () => {
+  const img = $('photo').files[0];
+  if (!img) return;
+  try {
+    checkin(await new Html5Qrcode('qrfile').scanFile(img, false));
+  } catch (e) { alert('No QR code found. Choose a clearer image.'); }
+  $('photo').value = '';
+};
+
 function draw() {
   const q = $('find').value.toLowerCase();
   $('count').textContent = guests.filter(x => x.status === 'used').length + ' entered of ' +
     guests.filter(x => x.status !== 'cancelled').length + ' tickets';
   $('list').replaceChildren(...guests.filter(x => (x.name + x.phone).toLowerCase().includes(q)).map(x => {
-    const row = document.createElement('div'); row.className = 'row';
-    const s = document.createElement('span'); s.textContent = `${x.name}, ${x.phone} (${x.status})`;
+    const row = document.createElement('div'); row.className = 'row ' + x.status;
+    const s = document.createElement('span'); s.textContent = `${x.name}\n${x.phone}  |  ${x.status}`;
     row.append(s);
     if (x.status === 'valid') {
       const add = (label, fn) => {
-        const b = document.createElement('button'); b.textContent = label; b.onclick = fn; row.append(b);
+        const b = document.createElement('button'); b.textContent = label; b.className = label === 'Cancel' ? 'danger' : ''; if (label[1] === 'a') b.className = 'no'; b.onclick = fn; row.append(b);
       };
       add('Check in', async () => {
         if (confirm('Check in ' + x.name + '?')) { await checkin(x.id); load(); }
       });
-      add('Cancel', async () => {
+      add('Cancel ticket', async () => {
         if (!confirm('Cancel ticket for ' + x.name + '?')) return;
         const r = await api({ action: 'cancel', id: x.id });
         if (!r.ok) alert(r.msg); load();
@@ -195,6 +245,18 @@ function draw() {
   }));
 }
 $('find').oninput = draw;
+$('pin').onkeydown = e => { if (e.key === 'Enter') $('go').click(); };
+
+$('gallery').onclick = () => $('pick').click();
+$('pick').onchange = async () => {
+  const img = $('pick').files[0];
+  $('pick').value = '';
+  if (!img) return;
+  try {
+    const id = await new Html5Qrcode('filereader').scanFile(img, false);
+    checkin(id);
+  } catch (e) { alert('No QR found. Choose a clear, uncropped ticket image.'); }
+};
 </script>
 </body>
 </html>
